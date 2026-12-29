@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+_backup_*/
+_share_stage/
+*.zip
+*.log
+*.bak
+.vscode/
+.env
+booster_config.json

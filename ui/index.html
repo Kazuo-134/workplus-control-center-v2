@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workplus Control Center v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-menu" class="icon-btn" title="Menu Navigasi" aria-label="Menu">☰</button>
+        <svg id="mini-hex-svg" class="hex-logo" viewBox="0 0 36 36" aria-hidden="true">
+          <polygon class="hex-glow" points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" />
+          <polygon class="hex-outline" points="18,4.5 29.7,11.2 29.7,24.8 18,31.5 6.3,24.8 6.3,11.2" />
+          <polyline class="hex-w" points="11.5,14.5 15,22 18,16.5 21,22 24.5,14.5" />
+        </svg>
+        <div class="title-block">
+          <h1 id="page-title">DASHBOARD PERFORMA</h1>
+          <div class="subtitle">WORKPLUS • AMD RYZEN 5 6600H • LIVE SMU ENGINE</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="chip-bat" class="chip">BAT --%</span>
+        <span id="chip-poll" class="chip">● 0.5s • -- ms</span>
+        <button id="btn-engine" class="engine-btn on">● ENGINE ON</button>
+        <span id="mode-badge" class="mode-badge">STANDBY</span>
+      </div>
+    </header>
+
+    <div class="tech-divider">
+      <div class="divider-neon"></div>
+      <div class="divider-slashes">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <main class="main-area">
+      <!-- Halaman 1: Overview -->
+      <section id="page-overview" class="page active">
+        <div class="panel gauge-panel">
+          <div class="gauge-grid">
+            <div class="temp-stack">
+              <div class="gauge-slot compact" id="gauge-cpu"></div>
+              <div class="gauge-slot compact" id="gauge-igpu"></div>
+            </div>
+            <div class="v-divider"></div>
+            <div class="gauge-slot tall" id="gauge-stapm"></div>
+            <div class="gauge-slot tall" id="gauge-fast"></div>
+            <div class="gauge-slot tall" id="gauge-slow"></div>
+          </div>
+
+          <div class="h-divider"></div>
+
+          <div class="igpu-strip">
+            <div class="igpu-title">◆ iGPU RADEON 660M</div>
+            <div class="igpu-item">
+              <span class="igpu-k">TEMP</span>
+              <span id="igpu-temp" class="igpu-v muted">-- °C</span>
+            </div>
+            <div class="igpu-item">
+              <span class="igpu-k">CLOCK</span>
+              <span id="igpu-clk" class="igpu-v muted">-- MHz</span>
+              <div class="mini-bar"><div id="igpu-clk-bar" class="mini-bar-fill fast"></div></div>
+            </div>
+            <div class="igpu-item">
+              <span class="igpu-k">LOAD</span>
+              <span id="igpu-load" class="igpu-v muted">-- %</span>
+              <div class="mini-bar"><div id="igpu-load-bar" class="mini-bar-fill stapm"></div></div>
+            </div>
+            <div class="igpu-item">
+              <span class="igpu-k">VRAM</span>
+              <span id="igpu-vram" class="igpu-v muted">-- MB</span>
+              <span id="igpu-vram-shr" class="igpu-sub"></span>
+            </div>
+            <div class="igpu-item">
+              <span class="igpu-k">APU PWR</span>
+              <span id="igpu-pwr" class="igpu-v muted">-- W</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mid-grid">
+          <div class="panel accent-top">
+            <div class="panel-head">
+              <span class="panel-title accent-text">◆ KONTROL WATT BEBAS</span>
+              <button class="pill-btn" data-nav="tuning">DETAIL ›</button>
+            </div>
+
+            <div class="sliders-wrap">
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="sl-fast">PPT Fast (Boost)</label>
+                  <div class="val-wrap">
+                    <input id="in-fast" type="number" min="5" max="65" step="1" class="num-input c-fast" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="sl-fast" type="range" min="5" max="65" step="1" class="range c-fast" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="sl-slow">PPT Slow (Sustained)</label>
+                  <div class="val-wrap">
+                    <input id="in-slow" type="number" min="5" max="65" step="1" class="num-input c-slow" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="sl-slow" type="range" min="5" max="65" step="1" class="range c-slow" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="sl-stapm">STAPM Limit</label>
+                  <div class="val-wrap">
+                    <input id="in-stapm" type="number" min="5" max="65" step="1" class="num-input c-stapm" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="sl-stapm" type="range" min="5" max="65" step="1" class="range c-stapm" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="sl-temp">Batas Suhu (Tctl)</label>
+                  <div class="val-wrap">
+                    <input id="in-temp" type="number" min="60" max="100" step="1" class="num-input c-hot" />
+                    <span class="unit">°C</span>
+                  </div>
+                </div>
+                <input id="sl-temp" type="range" min="60" max="100" step="1" class="range c-hot" />
+              </div>
+            </div>
+
+            <div id="custom-hint" class="custom-hint">Siap diterapkan</div>
+
+            <div class="apply-row">
+              <button id="btn-apply-custom" class="primary-btn">⚡ TERAPKAN WATT CUSTOM</button>
+              <select id="sel-boost" class="boost-select">
+                <option value="-1">Jangan ubah</option>
+                <option value="0">Disabled (0)</option>
+                <option value="2">Aggressive (2)</option>
+                <option value="3">Efficient (3)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="right-col">
+            <div class="panel chart-panel">
+              <div class="panel-head tight">
+                <span class="panel-title">▲ TELEMETRI SUHU</span>
+                <span id="mini-minmax" class="minmax">MIN --° • MAX --°</span>
+              </div>
+              <div class="chart-wrap">
+                <svg id="temp-chart-svg" viewBox="0 0 460 150" preserveAspectRatio="none"></svg>
+              </div>
+            </div>
+
+            <div class="panel modes-panel">
+              <div class="panel-head tight">
+                <span class="panel-title">◆ PERFORMANCE MODES</span>
+                <button id="btn-go-eco" class="pill-btn eco" data-nav="eco">ATUR ECO ›</button>
+              </div>
+              <div class="modes-grid">
+                <button id="btn-mode-eco" class="mode-tile eco" data-preset="Eco">
+                  <span class="tile-bar"></span>
+                  <strong>ECO (5–15W)</strong>
+                  <small id="sub-mode-eco">12/8W • SAVE</small>
+                </button>
+                <button id="btn-mode-silent" class="mode-tile silent" data-preset="Silent">
+                  <span class="tile-bar"></span>
+                  <strong>SILENT</strong>
+                  <small>35/30W • QUIET</small>
+                </button>
+                <button id="btn-mode-balance" class="mode-tile balance" data-preset="Balance">
+                  <span class="tile-bar"></span>
+                  <strong>BALANCE</strong>
+                  <small>45/35W • HYBRID</small>
+                </button>
+                <button id="btn-mode-turbo" class="mode-tile turbo" data-preset="Turbo">
+                  <span class="tile-bar"></span>
+                  <strong>TURBO</strong>
+                  <small>45/45W • MAX</small>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman 2: Mode Eco (5-15W) -->
+      <section id="page-eco" class="page scrollable">
+        <div class="panel eco-hero">
+          <div class="panel-head">
+            <span class="panel-title eco-text">● PILIH PROFIL HEMAT DAYA (5–15W)</span>
+            <span id="eco-bat-info" class="chip eco-chip">BATERAI --%</span>
+          </div>
+          <div id="eco-cards" class="eco-grid">
+            <button class="eco-card" data-eco-tier="Ultra Eco">
+              <div class="eco-card-top">
+                <strong>Ultra Eco</strong>
+                <span class="eco-tag">62°C</span>
+              </div>
+              <div class="eco-watt">8 / 6 W</div>
+              <small>Word & baca dokumen</small>
+            </button>
+            <button class="eco-card" data-eco-tier="Eco Harian">
+              <div class="eco-card-top">
+                <strong>Eco Harian</strong>
+                <span class="eco-tag">65°C</span>
+              </div>
+              <div class="eco-watt">12 / 8 W</div>
+              <small>Word + YouTube 1080p</small>
+            </button>
+            <button class="eco-card" data-eco-tier="Eco Responsif">
+              <div class="eco-card-top">
+                <strong>Eco Responsif</strong>
+                <span class="eco-tag">68°C</span>
+              </div>
+              <div class="eco-watt">15 / 10 W</div>
+              <small>Multitasking ringan maks 15W</small>
+            </button>
+            <button class="eco-card" data-eco-tier="Eco Kustom">
+              <div class="eco-card-top">
+                <strong>Eco Kustom</strong>
+                <span class="eco-tag">CUSTOM</span>
+              </div>
+              <div id="eco-card-custom-watt" class="eco-watt">12 / 8 W</div>
+              <small>Atur sendiri 5–15W di bawah</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="eco-bottom">
+          <div id="eco-custom-box" class="panel eco-panel">
+            <div class="panel-head">
+              <span class="panel-title eco-text">◆ SETELAN ECO KUSTOM (5–15W)</span>
+              <select id="eco-sel-boost" class="boost-select sm">
+                <option value="0">Disabled (0)</option>
+                <option value="-1">Jangan ubah</option>
+                <option value="3">Efficient (3)</option>
+                <option value="2">Aggressive (2)</option>
+              </select>
+            </div>
+
+            <div class="sliders-wrap">
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="eco-sl-fast">Eco PPT Fast (5–15W)</label>
+                  <div class="val-wrap">
+                    <input id="eco-in-fast" type="number" min="5" max="15" step="1" class="num-input c-stapm" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="eco-sl-fast" type="range" min="5" max="15" step="1" class="range c-stapm" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="eco-sl-slow">Eco PPT Slow / STAPM (5–15W)</label>
+                  <div class="val-wrap">
+                    <input id="eco-in-slow" type="number" min="5" max="15" step="1" class="num-input c-fast" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="eco-sl-slow" type="range" min="5" max="15" step="1" class="range c-fast" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="eco-sl-temp">Batas Suhu Eco (60–75°C)</label>
+                  <div class="val-wrap">
+                    <input id="eco-in-temp" type="number" min="60" max="75" step="1" class="num-input c-hot" />
+                    <span class="unit">°C</span>
+                  </div>
+                </div>
+                <input id="eco-sl-temp" type="range" min="60" max="75" step="1" class="range c-hot" />
+              </div>
+            </div>
+
+            <div id="eco-hint" class="custom-hint">Eco Kustom siap digunakan</div>
+          </div>
+
+          <div class="panel eco-panel flex-col">
+            <div class="panel-head">
+              <span class="panel-title">⚡ OTOMATISASI BATERAI</span>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <div>
+                  <strong>Auto-Eco saat cabut charger</strong>
+                  <small>Otomatis aktifkan profil Eco default saat mode DC</small>
+                </div>
+                <input id="eco-chk-auto-bat" type="checkbox" class="switch" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Auto-Restore saat colok charger</strong>
+                  <small>Kembalikan mode sebelum Eco saat AC terpasang lagi</small>
+                </div>
+                <input id="eco-chk-auto-ac" type="checkbox" class="switch" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Slow polling di mode Eco (3s)</strong>
+                  <small>Kurangi beban CPU pembacaan sensor saat hemat baterai</small>
+                </div>
+                <input id="eco-chk-slow-poll" type="checkbox" class="switch" />
+              </label>
+            </div>
+
+            <div class="eco-actions">
+              <button id="btn-eco-save" class="secondary-btn">Simpan Default</button>
+              <button id="btn-eco-apply" class="primary-btn eco-fill">● Simpan & Terapkan Eco</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman 3: Custom Tuning & Slot -->
+      <section id="page-tuning" class="page scrollable">
+        <div class="tuning-grid">
+          <div class="panel accent-top">
+            <div class="panel-head">
+              <span class="panel-title accent-text">▲ TUNING LENGKAP & BATAS APU</span>
+              <label class="link-pill">
+                <input id="tun-chk-link-apu" type="checkbox" />
+                <span>Link APU = Slow</span>
+              </label>
+            </div>
+
+            <div class="sliders-wrap wide">
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="tun-sl-fast">PPT Fast (Boost Singkat)</label>
+                  <div class="val-wrap">
+                    <input id="tun-in-fast" type="number" min="5" max="65" step="1" class="num-input c-fast" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="tun-sl-fast" type="range" min="5" max="65" step="1" class="range c-fast" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="tun-sl-slow">PPT Slow (Sustained)</label>
+                  <div class="val-wrap">
+                    <input id="tun-in-slow" type="number" min="5" max="65" step="1" class="num-input c-slow" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="tun-sl-slow" type="range" min="5" max="65" step="1" class="range c-slow" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="tun-sl-stapm">STAPM Limit (Daya Jangka Panjang)</label>
+                  <div class="val-wrap">
+                    <input id="tun-in-stapm" type="number" min="5" max="65" step="1" class="num-input c-stapm" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="tun-sl-stapm" type="range" min="5" max="65" step="1" class="range c-stapm" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="tun-sl-apu">APU Slow Limit (CPU + iGPU)</label>
+                  <div class="val-wrap">
+                    <input id="tun-in-apu" type="number" min="5" max="65" step="1" class="num-input c-slow" />
+                    <span class="unit">W</span>
+                  </div>
+                </div>
+                <input id="tun-sl-apu" type="range" min="5" max="65" step="1" class="range c-slow" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="tun-sl-temp">Batas Suhu Tctl</label>
+                  <div class="val-wrap">
+                    <input id="tun-in-temp" type="number" min="60" max="100" step="1" class="num-input c-hot" />
+                    <span class="unit">°C</span>
+                  </div>
+                </div>
+                <input id="tun-sl-temp" type="range" min="60" max="100" step="1" class="range c-hot" />
+              </div>
+            </div>
+
+            <div id="tun-hint" class="custom-hint">Siap diterapkan</div>
+
+            <div class="apply-row">
+              <button id="btn-tun-apply" class="primary-btn">⚡ TERAPKAN TUNING</button>
+              <select id="tun-sel-boost" class="boost-select">
+                <option value="-1">Jangan ubah</option>
+                <option value="0">Disabled (0)</option>
+                <option value="2">Aggressive (2)</option>
+                <option value="3">Efficient (3)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel eco-panel flex-col">
+            <div class="panel-head">
+              <span class="panel-title">◆ SLOT PROFIL KUSTOM</span>
+              <span class="chip">MAX 3 SLOT</span>
+            </div>
+            <p class="slot-desc">
+              Simpan setelan slider di samping ke slot agar bisa dipakai ulang cepat atau dipicu otomatis lewat halaman Auto Game / App.
+            </p>
+
+            <div id="tun-slots" class="slot-list">
+              <div class="slot-card" data-slot-card="Slot 1">
+                <div class="slot-info">
+                  <strong>SLOT 1</strong>
+                  <small id="slot-meta-1">Kosong</small>
+                </div>
+                <div class="slot-actions">
+                  <button class="mini-btn apply" data-slot-apply="Slot 1">Pakai</button>
+                  <button class="mini-btn" data-slot-save="Slot 1">Simpan</button>
+                  <button class="mini-btn del" data-slot-del="Slot 1" title="Hapus Slot 1">✕</button>
+                </div>
+              </div>
+
+              <div class="slot-card" data-slot-card="Slot 2">
+                <div class="slot-info">
+                  <strong>SLOT 2</strong>
+                  <small id="slot-meta-2">Kosong</small>
+                </div>
+                <div class="slot-actions">
+                  <button class="mini-btn apply" data-slot-apply="Slot 2">Pakai</button>
+                  <button class="mini-btn" data-slot-save="Slot 2">Simpan</button>
+                  <button class="mini-btn del" data-slot-del="Slot 2" title="Hapus Slot 2">✕</button>
+                </div>
+              </div>
+
+              <div class="slot-card" data-slot-card="Slot 3">
+                <div class="slot-info">
+                  <strong>SLOT 3</strong>
+                  <small id="slot-meta-3">Kosong</small>
+                </div>
+                <div class="slot-actions">
+                  <button class="mini-btn apply" data-slot-apply="Slot 3">Pakai</button>
+                  <button class="mini-btn" data-slot-save="Slot 3">Simpan</button>
+                  <button class="mini-btn del" data-slot-del="Slot 3" title="Hapus Slot 3">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman 4: Thermal & Power Monitor -->
+      <section id="page-monitor" class="page scrollable">
+        <div class="mon-kpi-grid">
+          <div class="panel kpi-card">
+            <span class="kpi-k">CPU TEMP (TCTL)</span>
+            <strong id="mon-cpu-now" class="kpi-v">-- °C</strong>
+            <small id="mon-cpu-sub" class="kpi-sub">MIN -- • AVG -- • MAX --</small>
+          </div>
+          <div class="panel kpi-card">
+            <span class="kpi-k">iGPU RADEON 660M</span>
+            <strong id="mon-igpu-now" class="kpi-v">-- °C</strong>
+            <small id="mon-igpu-sub" class="kpi-sub">SOC --° • MEM -- MHz</small>
+          </div>
+          <div class="panel kpi-card">
+            <span class="kpi-k">PUNCAK DAYA SESI</span>
+            <strong id="mon-pwr-now" class="kpi-v c-fast-txt">-- W</strong>
+            <small id="mon-pwr-sub" class="kpi-sub">FAST -- • SLOW -- • STAPM --</small>
+          </div>
+          <div class="panel kpi-card">
+            <span class="kpi-k">SESI TELEMETRI</span>
+            <strong id="mon-sess-now" class="kpi-v">0</strong>
+            <small id="mon-sess-sub" class="kpi-sub">SAMPEL • LATENSI -- ms</small>
+          </div>
+        </div>
+
+        <div class="mon-charts-grid">
+          <div class="panel mon-chart-card">
+            <div class="panel-head tight">
+              <span class="panel-title">▲ GRAFIK SUHU (CPU vs iGPU)</span>
+              <div class="legend-row">
+                <span class="leg-dot" style="--c:#00e5ff">CPU</span>
+                <span class="leg-dot" style="--c:#b36bff">iGPU</span>
+                <span class="leg-dot" style="--c:#ff2e54">TCTL</span>
+              </div>
+            </div>
+            <div class="chart-wrap mon-h">
+              <svg id="mon-temp-chart-svg" viewBox="0 0 500 175" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <div class="panel mon-chart-card">
+            <div class="panel-head tight">
+              <span class="panel-title">⚡ GRAFIK DAYA APU (WATT)</span>
+              <div class="legend-row">
+                <span class="leg-dot" style="--c:#00e699">STAPM</span>
+                <span class="leg-dot" style="--c:#00e5ff">FAST</span>
+                <span class="leg-dot" style="--c:#ffb020">SLOW</span>
+              </div>
+            </div>
+            <div class="chart-wrap mon-h">
+              <svg id="mon-power-chart-svg" viewBox="0 0 500 175" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mon-log-panel">
+          <div class="panel-head tight">
+            <div class="row-gap">
+              <span class="panel-title">■ LOG AKTIVITAS & ENGINE</span>
+              <span id="mon-log-count" class="chip">0 BARIS</span>
+            </div>
+            <div class="row-gap">
+              <button id="btn-mon-reset-stats" class="mini-btn">Reset Statistik</button>
+              <button id="btn-mon-copy-logs" class="mini-btn">Salin Log</button>
+              <button id="btn-mon-clear-logs" class="mini-btn del">Bersihkan</button>
+            </div>
+          </div>
+          <div id="mon-log-box" class="log-box"></div>
+        </div>
+      </section>
+
+      <!-- Halaman 5: Auto Profile Game / Aplikasi -->
+      <section id="page-apps" class="page scrollable">
+        <div class="panel apps-header-panel">
+          <div class="apps-head-left">
+            <span class="panel-title accent-text">◈ OTOMATISASI PROFIL GAME & APLIKASI</span>
+            <p class="apps-sub">
+              Berpindah mode otomatis ketika file <code>.exe</code> terdaftar terbuka. Urutan teratas mendapat prioritas tertinggi.
+            </p>
+          </div>
+          <div class="apps-head-right">
+            <span id="apps-status-chip" class="chip">STANDBY</span>
+            <label class="link-pill">
+              <input id="apps-chk-enabled" type="checkbox" />
+              <span>Auto App Aktif</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel apps-form-panel">
+          <div class="apps-form-row">
+            <div class="field-group grow">
+              <label for="apps-input-exe">Nama Proses (.exe)</label>
+              <input id="apps-input-exe" type="text" class="text-input" placeholder="contoh: VALORANT-Win64-Shipping.exe" />
+            </div>
+            <div class="field-group mode-w">
+              <label for="apps-sel-mode">Mode Otomatis</label>
+              <select id="apps-sel-mode" class="boost-select full"></select>
+            </div>
+            <div class="field-group exit-w">
+              <label for="apps-sel-exit">Saat Aplikasi Ditutup</label>
+              <select id="apps-sel-exit" class="boost-select full"></select>
+            </div>
+          </div>
+          <div class="apps-btn-row">
+            <button id="btn-apps-browse" class="secondary-btn sm-btn">Pilih File (.exe)…</button>
+            <button id="btn-apps-pick" class="secondary-btn sm-btn">Pilih Proses Aktif…</button>
+            <button id="btn-apps-add" class="primary-btn auto-w sm-btn">+ Tambah / Simpan Aturan</button>
+          </div>
+        </div>
+
+        <div class="panel apps-list-panel">
+          <div class="panel-head tight">
+            <span class="panel-title">DAFTAR ATURAN AKTIF</span>
+            <span id="apps-rules-count" class="chip">0 ATURAN</span>
+          </div>
+          <div id="apps-rules-list" class="rules-list"></div>
+          <div class="apps-note">
+            Catatan: Saat laptop di mode baterai (DC) dengan <strong>Auto-Eco aktif</strong>, aturan non-Eco ditahan sementara agar baterai awet.
+            Bila kamu mengganti mode secara manual ketika game masih berjalan, aturan ditandai <em>Dilewati (manual)</em> sampai game ditutup.
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman 6: Panduan & Kamus Watt -->
+      <section id="page-guide" class="page scrollable">
+        <div class="panel guide-toolbar">
+          <div class="row-gap">
+            <span class="panel-title accent-text">≡ PANDUAN & KAMUS WATT</span>
+            <span id="guide-source-chip" class="chip">SUMBER: AUTO</span>
+          </div>
+          <input id="guide-search" type="search" class="text-input search-w" placeholder="Cari istilah (STAPM, Eco, WinRing0, Turbo…)" />
+        </div>
+
+        <div class="guide-layout">
+          <aside class="panel guide-sidebar">
+            <div id="guide-nav-list" class="guide-nav-list"></div>
+          </aside>
+          <div id="guide-content" class="panel guide-content"></div>
+        </div>
+      </section>
+
+      <!-- Halaman 7: Pengaturan & Diagnostik -->
+      <section id="page-settings" class="page scrollable">
+        <div class="settings-grid">
+          <div class="panel settings-panel">
+            <div class="panel-head">
+              <span class="panel-title accent-text">◇ PERILAKU APLIKASI & ENGINE</span>
+            </div>
+
+            <div class="setting-field">
+              <div>
+                <strong>Interval Polling Sensor</strong>
+                <small id="set-poll-info">Seberapa sering sensor RyzenAdj & iGPU dibaca.</small>
+              </div>
+              <select id="set-sel-poll" class="boost-select sm">
+                <option value="0.5s">0.5s</option>
+                <option value="1s">1s</option>
+                <option value="2s">2s</option>
+                <option value="3s">3s</option>
+                <option value="5s">5s</option>
+              </select>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <div>
+                  <strong>Auto-Lock Limit (Re-apply otomatis)</strong>
+                  <small>Kunci ulang profil aktif jika EC/firmware Advan mereset limit</small>
+                </div>
+                <input id="set-chk-reapply" type="checkbox" class="switch" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Minimize ke System Tray saat ditutup</strong>
+                  <small>Menjaga Auto-Eco & Auto Game / App tetap berjalan di background</small>
+                </div>
+                <input id="set-chk-tray" type="checkbox" class="switch" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Reset ke Default Advan saat keluar</strong>
+                  <small>Kembalikan limit 54W / 100°C saat klik Keluar (Exit) dari tray/app</small>
+                </div>
+                <input id="set-chk-reset-close" type="checkbox" class="switch" />
+              </label>
+            </div>
+
+            <div class="eco-actions">
+              <button id="btn-set-reset-stats" class="secondary-btn">Reset Statistik Sesi</button>
+              <button id="btn-set-reset-default" class="secondary-btn danger-outline">Reset Default Advan</button>
+            </div>
+          </div>
+
+          <div class="panel settings-panel">
+            <div class="panel-head">
+              <span class="panel-title">◆ DIAGNOSTIK SISTEM & FILE</span>
+              <button id="btn-diag-refresh" class="mini-btn">Muat Ulang</button>
+            </div>
+
+            <div id="diag-grid" class="diag-grid"></div>
+
+            <div class="diag-paths">
+              <div class="diag-path-row">
+                <span>Folder RyzenAdj</span>
+                <code id="diag-app-dir">-</code>
+              </div>
+              <div class="diag-path-row">
+                <span>File Konfigurasi</span>
+                <code id="diag-cfg-path">-</code>
+              </div>
+            </div>
+
+            <div class="eco-actions">
+              <button id="btn-diag-open-app" class="secondary-btn">Buka Folder RyzenAdj</button>
+              <button id="btn-diag-open-cfg" class="secondary-btn">Buka Folder Config</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mon-log-panel compact-log">
+          <div class="panel-head tight">
+            <span class="panel-title">RINGKASAN LOG TERBARU</span>
+            <div class="row-gap">
+              <button id="btn-set-copy-logs" class="mini-btn">Salin Log</button>
+              <button id="btn-set-export-logs" class="mini-btn apply">Ekspor .txt</button>
+              <button id="btn-set-clear-logs" class="mini-btn del">Bersihkan</button>
+            </div>
+          </div>
+          <div id="set-log-tail" class="log-box tail"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span id="status-dot" class="status-dot">●</span>
+        <span id="status-text">Membaca sensor RyzenAdj...</span>
+      </div>
+      <div class="status-right">
+        <span id="bar-lock" class="lock-chip">● LOCK: ON</span>
+        <button id="btn-reset" class="reset-btn">RESET DEFAULT</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast feedback ringan -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Overlay Navigation Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-edge"></div>
+    <div class="drawer-top">
+      <div class="brand-lockup">
+        <svg class="hex-logo sm" viewBox="0 0 36 36" aria-hidden="true">
+          <polygon class="hex-glow" points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" />
+          <polygon class="hex-outline" points="18,4.5 29.7,11.2 29.7,24.8 18,31.5 6.3,24.8 6.3,11.2" />
+          <polyline class="hex-w" points="11.5,14.5 15,22 18,16.5 21,22 24.5,14.5" />
+        </svg>
+        <div>
+          <div class="brand-name">WORKPLUS</div>
+          <div class="brand-sub">RYZEN // HUD v2</div>
+        </div>
+      </div>
+      <button id="btn-drawer-close" class="icon-btn sm" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="drawer-label">MENU NAVIGASI</div>
+    <nav id="drawer-nav" class="drawer-nav">
+      <button class="nav-item active" data-nav="overview"><span>◆</span> CONTROL CENTER</button>
+      <button class="nav-item" data-nav="eco"><span>●</span> MODE ECO (5–15W)</button>
+      <button class="nav-item" data-nav="tuning"><span>▲</span> CUSTOM TUNING</button>
+      <button class="nav-item" data-nav="monitor"><span>■</span> THERMAL MONITOR</button>
+      <button class="nav-item" data-nav="apps"><span>◈</span> AUTO GAME / APP</button>
+      <button class="nav-item" data-nav="guide"><span>≡</span> PANDUAN</button>
+      <button class="nav-item" data-nav="settings"><span>◇</span> PENGATURAN</button>
+    </nav>
+
+    <div class="drawer-telemetry">
+      <div class="dt-topbar"></div>
+      <div class="dt-label">TELEMETRI AKTIF</div>
+      <div id="side-mode" class="dt-mode">DEFAULT / BEBAS</div>
+      <div class="dt-row">
+        <span id="side-temp-txt">CPU: -- °C</span>
+        <div class="seg-track"><div id="side-temp-bar" class="seg-fill"></div></div>
+      </div>
+      <div class="dt-row">
+        <span id="side-bat-txt">BAT: --%</span>
+        <div class="seg-track"><div id="side-bat-bar" class="seg-fill eco"></div></div>
+      </div>
+      <div id="side-lock" class="dt-lock">● LOCK OTOMATIS: ON</div>
+    </div>
+  </aside>
+
+  <!-- Modal Pemilih Proses Aktif (.exe) -->
+  <div id="proc-modal-backdrop" class="modal-backdrop" aria-hidden="true"></div>
+  <div id="proc-modal" class="modal-box" role="dialog" aria-modal="true" aria-labelledby="proc-modal-title">
+    <div class="panel-head">
+      <span id="proc-modal-title" class="panel-title accent-text">◈ PILIH PROSES AKTIF (.EXE)</span>
+      <button id="btn-proc-close" class="icon-btn sm" aria-label="Tutup">✕</button>
+    </div>
+    <div class="proc-toolbar">
+      <input id="proc-search" type="search" class="text-input grow" placeholder="Filter nama proses…" />
+      <label class="link-pill">
+        <input id="proc-chk-sys" type="checkbox" />
+        <span>Sistem</span>
+      </label>
+      <button id="btn-proc-refresh" class="mini-btn">Refresh</button>
+    </div>
+    <div id="proc-list" class="proc-list"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
