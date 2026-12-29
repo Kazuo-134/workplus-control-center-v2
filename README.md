@@ -10,6 +10,10 @@ Aplikasi kontrol performa dan pemantauan suhu/daya khusus **Advan Workplus (AMD 
 - Auto-Eco saat charger dicabut (dengan jeda stabilisasi AC/DC & retry otomatis)
 - Auto-Lock limit dan aturan profil per aplikasi/game
 - Minimize ke System Tray & dukungan auto-start via Task Scheduler
+<img width="959" height="543" alt="image" src="https://github.com/user-attachments/assets/598ad8e7-a009-4323-bd27-e11dd8cfd109" />
+<img width="959" height="546" alt="image" src="https://github.com/user-attachments/assets/45f043a8-5fac-4707-9989-6c785ffe923d" />
+
+
 
 ## Cara Download & Instal
 1. Unduh `WorkplusControlCenterV2_AdvanR5_6600H.zip` di tab **Releases** (bukan tombol *Code*).
