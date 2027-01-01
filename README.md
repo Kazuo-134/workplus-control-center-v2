@@ -1,4 +1,4 @@
-# Workplus Control Center v2
+# Workplus Control Center
 
 Aplikasi kontrol performa dan pemantauan suhu/daya khusus **Advan Workplus (AMD Ryzen 5 6600H)** di Windows 10/11 64-bit, berbasis Python + WebView2 dan `ryzenadj.exe`.
 
